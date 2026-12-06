@@ -1,0 +1,34 @@
+name: blender-glb-export
+version: 1.0.0
+category: xr-games
+summary: "Export game-ready GLB assets from Blender headless (applied transforms, Y-up, materials) and gate them on triangle and size budgets before they enter an engine"
+needs:
+  env: []
+  tools: [blender, python3]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: asset-export-glb
+upstream:
+  - {repo: "https://github.com/KhronosGroup/glTF-Blender-IO", license: "Apache-2.0", version: "bundled with Blender 5.2"}
+routes:
+  - id: local-blender
+    cost: free
+    run: "blender -b scene.blend --python code/export_glb.py -- out.glb --apply-scale"
+    needs: {tools: [blender]}
+outcome: "Export game-ready GLB assets from Blender headless (applied transforms, Y-up, materials) and gate them on triangle and size budgets before they enter an engine"
+inputs: "see spec/SPEC.md"
+tools: "blender, python3"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_36dd78bc3a, route local-blender, 2026-12-04; 1 checks passed)"
+reliability: "1/1"
+cost: "measured: ~3.17s local compute per run, API $0 (free route local-blender)"
+compatibility: "Blender 4.2+ (tested 5.2.2 LTS)"
+paid_required: false
+own_route: local-blender
+authored_by: agent:content

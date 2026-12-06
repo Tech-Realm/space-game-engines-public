@@ -1,0 +1,9 @@
+id: game-engines-public
+title: "Game engines (public packs)"
+category: xr-games
+category_title: "XR & games"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the game-engines space: 1 complete public packs."
+license: MIT
+env: []
