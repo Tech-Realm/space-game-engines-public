@@ -6,7 +6,7 @@ Any .blend becomes a GLB that loads the same in three.js, Godot, Unity (glTFast)
 ## Steps
 1. Model/animate in Blender (see `3d-blender-animation`).
 2. Export headless: `blender -b scene.blend --python code/export_glb.py -- out.glb --apply-scale`.
-3. Gate: `python3 ../tools/glbtool.py inspect out.glb --max-tris 100000 --max-bytes 10000000`.
+3. Gate: `python3 _shared/tools/glbtool.py inspect out.glb --max-tris 100000 --max-bytes 10000000`.
 4. Optional compression for the web: `npx gltf-transform optimize out.glb web.glb --compress draco --texture-compress ktx2`.
 5. Import: three.js GLTFLoader (threejs/scene-with-glb-model), Godot drag-in, Unity glTFast, Unreal Interchange glTF.
 

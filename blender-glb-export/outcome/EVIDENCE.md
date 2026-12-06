@@ -9,7 +9,7 @@ Recorded by `lp pack check` in the TechRealm sandbox (lp 1.0.7). Re-run it yours
 checks:
   - name: demo-export-in-budget
     description: "Blender builds a demo scene headless, exports GLB, GLB is valid and under budget"
-    run: "mkdir -p out && blender -b --python code/export_glb.py -- out/demo.glb --demo --apply-scale && python3 ../tools/glbtool.py inspect out/demo.glb --max-tris 100000 --max-bytes 10000000"
+    run: "mkdir -p out && blender -b --python code/export_glb.py -- out/demo.glb --demo --apply-scale && python3 _shared/tools/glbtool.py inspect out/demo.glb --max-tris 100000 --max-bytes 10000000"
     expect_exit: 0
     expect_regex: "EXPORTED[\\s\\S]*GLB OK"
     timeout: 300
